@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mã chúc 20/10 - Người đặc biệt</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:#000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+    }
+
+    /* Twinkling stars background */
+    .sky{
+      position:fixed;inset:0;z-index:0;pointer-events:none;background: radial-gradient(ellipse at center, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 40%);
+    }
+    .stars, .stars:after {
+      content:"";position:absolute;inset:0;background-repeat:repeat;opacity:0.9;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 3px 3px;
+      animation: twinkle 6s linear infinite;
+    }
+    .stars:after{transform:scale(2);opacity:0.6;animation-duration:10s}
+    @keyframes twinkle{
+      0%{opacity:0.6}
+      50%{opacity:1}
+      100%{opacity:0.6}
+    }
+
+    /* Floating hearts */
+    .hearts{
+      position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;
+    }
+    .heart{
+      position:absolute;left:50%;top:100%;width:28px;height:28px;transform:translateX(-50%) translateY(0) scale(1);
+      opacity:0;animation: floatUp 6s linear infinite;
+    }
+    .heart:before, .heart:after{
+      content:'';position:absolute;left:14px;top:0;width:14px;height:22px;border-radius:14px 14px 0 0;background:linear-gradient(45deg,#ff6b6b,#ff3b6b);
+    }
+    .heart:before{transform:translateX(-7px) rotate(-45deg)}
+    .heart:after{transform:translateX(0px) rotate(45deg)}
+    @keyframes floatUp{
+      0%{transform:translateX(-50%) translateY(0) scale(0.6);opacity:0}
+      10%{opacity:1}
+      50%{opacity:0.85}
+      100%{transform:translateX(-50%) translateY(-140vh) scale(1.1);opacity:0}
+    }
+
+    /* Container for the message layers */
+    .card{
+      position:relative;z-index:2;width:90vw;max-width:900px;height:75vh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Each layer is a vertical scroller (top -> bottom) */
+    .layer{
+      position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700;letter-spacing:1px;text-align:center;
+      font-size:clamp(18px,4vw,36px);padding:8px 18px;border-radius:10px;
+      text-shadow:0 2px 10px rgba(0,0,0,0.6),0 0 12px rgba(255,100,120,0.08);
+      mix-blend-mode:screen;
+    }
+
+    /* Different visual styles for variety */
+    .l1{color:#ffd9e0;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);}
+    .l2{color:#fff2cc;font-size:clamp(20px,4.5vw,40px);}
+    .l3{color:#e6f7ff;}
+    .l4{color:#ffe6f0;}
+    .l5{color:#ffd1b3;}
+    .l6{color:#ffecf2;}
+
+    /* move from top (-100%) to bottom (120%) to fully exit */
+    @keyframes moveDownSlow{from{transform:translateX(-50%) translateY(-130%)} to{transform:translateX(-50%) translateY(120%)}}
+    @keyframes moveDownMed{from{transform:translateX(-50%) translateY(-140%)} to{transform:translateX(-50%) translateY(120%)}}
+    @keyframes moveDownFast{from{transform:translateX(-50%) translateY(-150%)} to{transform:translateX(-50%) translateY(120%)}}
+
+    /* Assign different durations and delays so 6 layers look staggered */
+    .l1{top:-10%;animation:moveDownSlow 18s linear infinite;animation-delay:0s}
+    .l2{top:-5%;animation:moveDownMed 14s linear infinite;animation-delay:2s}
+    .l3{top:0%;animation:moveDownFast 10s linear infinite;animation-delay:4s}
+    .l4{top:5%;animation:moveDownSlow 16s linear infinite;animation-delay:1s}
+    .l5{top:10%;animation:moveDownMed 12s linear infinite;animation-delay:3s}
+    .l6{top:15%;animation:moveDownFast 9s linear infinite;animation-delay:5s}
+
+    /* small responsive tweaks */
+    @media (max-width:520px){
+      .layer{font-size:16px;padding:6px 12px}
+    }
+
+    /* small glowing hearts behind text (decorative) */
+    .glow-heart{
+      position:absolute;right:6%;top:6%;width:48px;height:48px;background:radial-gradient(circle at 30% 30%,#fff, #ff9db1 30%, transparent 60%);border-radius:50%;filter:blur(8px);opacity:0.35;z-index:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <div class="stars"></div>
+  </div>
+
+  <div class="hearts" aria-hidden="true">
+    <!-- multiple hearts with different positions/delays -->
+    <div class="heart" style="left:20%;animation-delay:0s;transform-origin:center;"></div>
+    <div class="heart" style="left:35%;animation-delay:1.2s;animation-duration:7s;"></div>
+    <div class="heart" style="left:50%;animation-delay:0.6s;animation-duration:5.8s;"></div>
+    <div class="heart" style="left:65%;animation-delay:2s;animation-duration:6.6s;"></div>
+    <div class="heart" style="left:80%;animation-delay:3s;animation-duration:8s;"></div>
+  </div>
+
+  <div class="card" role="main">
+    <div class="glow-heart"></div>
+
+    <!-- Six layers of vertical-moving messages -->
+    <div class="layer l1">Người đặc biệt ơi — chúc 20/10 tràn ngập yêu thương!</div>
+    <div class="layer l2">Mỗi nụ cười của bạn là món quà vô giá.</div>
+    <div class="layer l3">Cảm ơn vì luôn là điểm tựa và niềm vui của tôi.</div>
+    <div class="layer l4">Chúc bạn một ngày rực rỡ như trái tim này.</div>
+    <div class="layer l5">Mong mọi điều tốt đẹp sẽ luôn bên bạn.</div>
+    <div class="layer l6">Yêu thương và trân trọng — chúc mừng 20/10!</div>
+  </div>
+
+  <script>
+    // tiny tweak: randomize some heart horizontal positions so each load is a bit different
+    document.querySelectorAll('.hearts .heart').forEach((h,i)=>{
+      const left = 8 + Math.random()*84; // 8%..92%
+      h.style.left = left + '%';
+      h.style.animationDelay = (Math.random()*4)+'s';
+      h.style.animationDuration = (5 + Math.random()*5)+'s';
+    });
+  </script>
+</body>
+</html>
